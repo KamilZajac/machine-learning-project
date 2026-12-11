@@ -1,0 +1,54 @@
+KLASYFIKATOR SPAMU
+
+KOLEJNOŚĆ PREZENTACJI
+1. Otwórz analiza_i_model.ipynb i przechodź przez komórki od góry:
+   dane -> czyszczenie -> podział -> wykresy -> trzy modele -> wybór
+   -> ocena na teście -> przykłady błędów -> zapis i wczytanie modelu.
+   Komentarze w kodzie i opisy komórek wyjaśniają kolejne kroki.
+2. Otwórz app.py: komentarze 1–11 prowadzą przez aplikację i bazę danych.
+3. Uruchom aplikację, wpisz wiadomość i pokaż wynik oraz historię.
+
+URUCHOMIENIE NA TYM KOMPUTERZE (PowerShell)
+Środowisko i model są przygotowane. Przejdź do katalogu projektu:
+cd D:\PUW\projekt_ml
+
+Notebook:
+.\.venv\Scripts\python.exe -m notebook analiza_i_model.ipynb
+Uruchamiaj komórki po kolei lub wybierz uruchomienie wszystkich komórek.
+Trening nadpisuje models/model.joblib. Wyniki i wykresy są w notebooku.
+
+Aplikacja (w osobnym terminalu, w tym samym katalogu):
+.\.venv\Scripts\python.exe -m streamlit run app.py
+Zatrzymanie serwera: Ctrl+C w jego terminalu.
+
+PLIKI PROJEKTU
+- analiza_i_model.ipynb — przygotowanie, trening i ocena modeli;
+- app.py — formularz, predykcja i historia w SQLite;
+- data/SMSSpamCollection — oryginalny zbiór wiadomości;
+- data/zrodlo.txt i data/readme — źródło, licencja i opis danych;
+- models/model.joblib — zapisany TF-IDF razem z klasyfikatorem;
+- historia.db — historia predykcji; powstaje automatycznie, jeśli jej nie ma;
+- requirements.txt — biblioteki potrzebne do uruchomienia projektu.
+
+NA INNYM KOMPUTERZE Z WINDOWS (Python 3.12)
+Skopiuj projekt bez folderu .venv, który zawiera lokalne środowisko Pythona.
+W terminalu przejdź do skopiowanego katalogu i wykonaj:
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Następnie użyj poleceń uruchomienia notebooka lub aplikacji podanych powyżej.
+Do użycia gotowego modelu nie trzeba ponownie uruchamiać treningu.
+
+NA MACU (Python 3.12)
+W Terminalu przejdź do katalogu projektu. Utwórz własne środowisko:
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+Aplikacja:
+python -m streamlit run app.py
+
+Notebook:
+python -m notebook analiza_i_model.ipynb
+
+Przy kolejnych uruchomieniach aktywuj środowisko poleceniem source powyżej.
+Folderu .venv nie przenosimy między komputerami. Gotowy model jest w repozytorium.
